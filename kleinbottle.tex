@@ -1,6 +1,4 @@
 %%
-%% kleinbottle.tex
-%%
 %% Copyright (C) 2026 Benjamim Lima Neto
 %%
 %% This work may be distributed and/or modified under
@@ -8,23 +6,15 @@
 %% either version 1.3c of this license or (at your option)
 %% any later version.
 %%
-%% The latest version of this license is available at:
+%% The latest version of this license is at:
 %% https://www.latex-project.org/lppl.txt
 %%
 %% This work has the LPPL maintenance status `maintained'.
-%%
 %% The Current Maintainer of this work is Benjamim Lima Neto.
 %%
-%% Contact information is provided in the accompanying
-%% README.md file.
-%%
-%% This work consists of the files:
-%%   kleinbottle.sty
-%%   kleinbottle.tex
-%%   README.md
-%%
-%% and the derived file:
-%%   kleinbottle.pdf
+%% Contact information is provided in README.md.
+%% This work consists of kleinbottle.sty, kleinbottle.tex,
+%% README.md, and the derived file kleinbottle.pdf.
 %%
 
 \documentclass[12pt,a4paper]{article}
@@ -34,12 +24,10 @@
 % --------------------------------------------------
 
 \usepackage{iftex}
-
 \ifPDFTeX
-    \usepackage[utf8]{inputenc}
-    \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
 \fi
-
 \usepackage{lmodern}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{array}
@@ -56,10 +44,6 @@
 \definecolor{CustomGreen}{HTML}{2A9D8F}
 \definecolor{CustomPurple}{HTML}{7952B3}
 
-% --------------------------------------------------
-% Hyperlinks and PDF metadata
-% --------------------------------------------------
-
 \hypersetup{
     colorlinks=true,
     linkcolor=ManualBlue,
@@ -67,7 +51,7 @@
     citecolor=ManualBlue,
     pdftitle={The kleinbottle package},
     pdfauthor={Benjamim Lima Neto},
-    pdfsubject={Documentation of the kleinbottle LaTeX package},
+    pdfsubject={User manual, version 1.01},
     pdfkeywords={LaTeX, TikZ, Klein bottle, topology}
 }
 
@@ -75,18 +59,15 @@
 % Title
 % --------------------------------------------------
 
-\title{%
-    \leavevmode
-    \klein[color=ManualBlue,scale=5]
-    \par\vspace{0.4cm}
-    \texttt{kleinbottle}
-    \par\vspace{0.2cm}
-    {\large A Tiny \LaTeX{} Package for Drawing a Klein Bottle}
+\title{
+    \klein[color=ManualBlue,scale=5]\par\vspace{0.4cm}
+    \texttt{kleinbottle}\par\vspace{0.2cm}
+    \large A Tiny \LaTeX{} Package for Drawing a Klein Bottle
 }
 
 \author{Benjamim Lima Neto}
 
-\date{Version 1.0 -- November 26, 2026}
+\date{Version 1.01 -- November 30, 2026}
 
 % --------------------------------------------------
 % Document
@@ -95,21 +76,17 @@
 \begin{document}
 
 \maketitle
-\begin{abstract}
 
+\begin{abstract}
 The \texttt{kleinbottle} package provides a simple and
 customizable TikZ illustration of the Klein bottle.
 Through a single command, users can insert a miniature
 representation of this mathematical object into their
 \LaTeX{} documents and customize its color, opacity,
-size, and rotation.
-
-The package is designed to be lightweight, easy to use,
-and suitable for both inline and displayed illustrations.
-
+size, rotation, and position.
 \end{abstract}
 
-\tableofcontents
+\tableofcontents\clearpage
 
 % --------------------------------------------------
 \section{Introduction}
@@ -130,12 +107,8 @@ lecture notes, books, and other \LaTeX{} documents,
 without requiring users to write their own TikZ code.
 
 The package is intentionally lightweight and provides
-a single command with four independent customization
-options.
-
-The illustration is generated directly from vector
-graphics instructions and does not require external
-image files.
+a single command with eight optional keys grouped into five customization
+categories.
 
 % --------------------------------------------------
 \section{Requirements}
@@ -144,29 +117,16 @@ image files.
 The package requires the following packages:
 
 \begin{itemize}
-
-    \item \href{https://ctan.org/pkg/pgf}
-        {\texttt{TikZ/PGF}}:
-        for drawing the Klein bottle, processing
-        options, and performing numerical calculations;
-
-    \item \href{https://ctan.org/pkg/xcolor}
-        {\texttt{xcolor}}:
-        for color customization;
-
-    \item \href{https://ctan.org/pkg/graphicx}
-        {\texttt{graphicx}}:
-        for proportional scaling.
-
+    \item \href{https://ctan.org/pkg/pgf}{\texttt{TikZ/PGF}}: for drawing the Klein bottle;
+    \item \href{https://ctan.org/pkg/xcolor}{\texttt{xcolor}}: for color customization;
+    \item \href{https://ctan.org/pkg/graphicx}{\texttt{graphicx}}: for proportional scaling.
 \end{itemize}
 
 All dependencies are loaded automatically by
 \texttt{kleinbottle}. There is no need to load them
 manually unless additional functionality is required.
-
-The package is intended for use with modern
-\LaTeX{} installations, including those using
-pdf\LaTeX, Xe\LaTeX, and Lua\LaTeX.
+Version 1.01 has been tested with pdf\LaTeX, Xe\LaTeX,
+and Lua\LaTeX{} in PDF output.
 
 % --------------------------------------------------
 \section{Installation}
@@ -184,9 +144,6 @@ Then load the package in the preamble:
 \end{verbatim}
 
 No additional configuration is required.
-
-If the package is already installed in your TeX
-distribution, loading it in the preamble is sufficient.
 
 % --------------------------------------------------
 \section{Basic Usage}
@@ -214,28 +171,16 @@ Its complete syntax is:
 \klein[color=<color>,
        opacity=<number>,
        scale=<number>,
-       rotate=<angle>]
+       rotate=<angle>,
+       left=<number>, right=<number>,
+       up=<number>, down=<number>]
 \end{verbatim}
 
-All four options are optional and may be specified
+All eight keys are optional and may be specified
 individually, simultaneously, or in any order.
 
 Whenever an option is omitted, its default value
 is used.
-
-An empty optional argument is equivalent to omitting
-the optional argument entirely:
-
-\begin{verbatim}
-\klein
-\klein[]
-\end{verbatim}
-
-\begin{center}
-    \klein
-    \qquad
-    \klein[]
-\end{center}
 
 \subsection{Available Options}
 
@@ -243,42 +188,18 @@ the optional argument entirely:
 \renewcommand{\arraystretch}{1.4}
 \begin{tabular}{lll}
 \toprule
-\textbf{Option}
-    & \textbf{Default}
-    & \textbf{Accepted values}\\
+\textbf{Option} & \textbf{Default} & \textbf{Accepted values}\\
 \midrule
-\texttt{color}
-    & \texttt{black}
-    & Valid xcolor expressions\\
-\texttt{opacity}
-    & \texttt{100}
-    & Numbers from 0 to 100\\
-\texttt{scale}
-    & \texttt{1}
-    & Positive numbers\\
-\texttt{rotate}
-    & \texttt{0}
-    & Angles from 0 to 360\\
+\texttt{color}   & \texttt{black} & Valid xcolor expressions\\
+\texttt{opacity} & \texttt{100}   & Numbers from 0 to 100\\
+\texttt{scale}   & \texttt{1}     & Positive numbers\\
+\texttt{rotate}  & \texttt{0}     & Angles from 0 to 360\\
+\texttt{left}    & \texttt{0}     & Signed distance in cm\\
+\texttt{right}   & \texttt{0}     & Signed distance in cm\\
+\texttt{up}      & \texttt{0}     & Signed distance in cm\\
+\texttt{down}    & \texttt{0}     & Signed distance in cm\\
 \bottomrule
 \end{tabular}
-\end{center}
-
-Numerical values should be specified without units,
-percentage signs, or degree symbols.
-
-Use a decimal point rather than a decimal comma.
-
-Numerical values are subject to the precision and
-dimensional limits of PGF and TeX.
-
-For example:
-
-\begin{verbatim}
-\klein[opacity=37.5, scale=2.5, rotate=22.5]
-\end{verbatim}
-
-\begin{center}
-    \klein[opacity=37.5,scale=2.5,rotate=22.5]
 \end{center}
 
 % --------------------------------------------------
@@ -292,8 +213,8 @@ miniature, including its solid and dashed lines.
 
 The default color is black.
 
-Named colors and color expressions supported by
-the \texttt{xcolor} package may be used.
+Named colors and color expressions supported by the
+\texttt{xcolor} package may be used.
 
 \begin{center}
 \renewcommand{\arraystretch}{2}
@@ -301,22 +222,14 @@ the \texttt{xcolor} package may be used.
 \toprule
 \textbf{Command} & \textbf{Result}\\
 \midrule
-\verb|\klein[color=black]|
-    & \klein[color=black]\\
-\verb|\klein[color=red]|
-    & \klein[color=red]\\
-\verb|\klein[color=blue]|
-    & \klein[color=blue]\\
-\verb|\klein[color=green]|
-    & \klein[color=green]\\
-\verb|\klein[color=orange]|
-    & \klein[color=orange]\\
-\verb|\klein[color=purple]|
-    & \klein[color=purple]\\
-\verb|\klein[color=cyan]|
-    & \klein[color=cyan]\\
-\verb|\klein[color=magenta]|
-    & \klein[color=magenta]\\
+\verb|\klein[color=black]|   & \klein[color=black]\\
+\verb|\klein[color=red]|     & \klein[color=red]\\
+\verb|\klein[color=blue]|    & \klein[color=blue]\\
+\verb|\klein[color=green]|   & \klein[color=green]\\
+\verb|\klein[color=orange]|  & \klein[color=orange]\\
+\verb|\klein[color=purple]|  & \klein[color=purple]\\
+\verb|\klein[color=cyan]|    & \klein[color=cyan]\\
+\verb|\klein[color=magenta]| & \klein[color=magenta]\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -325,10 +238,6 @@ the \texttt{xcolor} package may be used.
 
 The package also supports the color-mixing syntax
 provided by \texttt{xcolor}.
-
-For example, the expression \texttt{blue!50!red}
-produces a mixture consisting of equal proportions
-of blue and red.
 
 \begin{center}
 \renewcommand{\arraystretch}{2}
@@ -361,24 +270,19 @@ For example:
 \definecolor{CustomGreen}{HTML}{2A9D8F}
 \definecolor{CustomPurple}{HTML}{7952B3}
 
-\klein[color=CustomGreen,scale=3]
-\klein[color=CustomPurple,scale=3]
+\klein[color=CustomGreen]
+\klein[color=CustomPurple]
 \end{verbatim}
 
 \begin{center}
-    \klein[color=CustomGreen,scale=3]
+    \klein[color=CustomGreen]
     \qquad
-    \klein[color=CustomPurple,scale=3]
+    \klein[color=CustomPurple]
 \end{center}
 
 Any color model supported by \texttt{xcolor},
 such as RGB, rgb, HTML, or CMYK, may be used
 to define a named color.
-
-Further information about color definitions
-and color expressions can be found in the
-\href{https://ctan.org/pkg/xcolor}
-{\texttt{xcolor} documentation}.
 
 % --------------------------------------------------
 \subsection{Opacity}
@@ -388,7 +292,7 @@ The \texttt{opacity} option controls the transparency
 of the miniature.
 
 Opacity is expressed as a percentage, with values
-ranging from 0 to 100, inclusive:
+ranging from 0 to 100:
 
 \begin{itemize}
     \item \texttt{opacity=100}: fully opaque;
@@ -428,6 +332,13 @@ are displayed at a larger scale:
 \end{tabular}
 \end{center}
 
+Since version 1.01, the strokes are composited as a single
+TikZ transparency group before the requested opacity is applied.
+This prevents the extra darkening at overlapping strokes that
+occurred in version 1.0. The original curves and dash patterns
+are unchanged. Mixing a color with white is not equivalent to
+transparency over a colored background.
+
 Notice that a fully transparent miniature still
 occupies space in the document.
 
@@ -436,15 +347,6 @@ Decimal values are also supported, for example:
 \begin{verbatim}
 \klein[opacity=37.5]
 \end{verbatim}
-
-Opacity is applied to the individual drawing paths.
-Consequently, overlapping strokes may appear slightly
-darker when partial opacity is used.
-
-The opacity option should not be confused with color
-mixing. A transparent color allows the background to
-remain visible, whereas mixing a color with white
-produces a lighter, potentially fully opaque color.
 
 % --------------------------------------------------
 \subsection{Scale}
@@ -480,7 +382,7 @@ widths, and dash patterns are scaled together.
 \end{center}
 
 The following illustration compares several
-different scaling factors:
+different scaling factors.
 
 \begin{center}
 \begin{tabular}{cccccc}
@@ -497,13 +399,9 @@ different scaling factors:
 The scale must be strictly positive.
 Zero and negative scaling factors are not accepted.
 
-Extremely small or large scaling factors are subject
-to the numerical precision of PGF and the dimensional
-limits of the TeX engine.
-
-In particular, a sufficiently small positive value
-may be rounded to zero by the underlying numerical
-calculation mechanism.
+Extremely small or large factors are subject to PGF numerical
+precision and TeX dimensional limits. A very small positive
+number may be rounded to zero.
 
 % --------------------------------------------------
 \subsection{Rotation}
@@ -512,8 +410,8 @@ calculation mechanism.
 The \texttt{rotate} option rotates the miniature
 counterclockwise by a given angle, expressed in degrees.
 
-The accepted values range from 0 to 360, inclusive,
-with a default value of 0.
+The accepted values range from 0 to 360, with
+a default value of 0.
 
 \begin{center}
 \renewcommand{\arraystretch}{2}
@@ -562,14 +460,100 @@ Fractional angles are also supported:
 A rotation of 360 degrees produces the same
 orientation as a rotation of 0 degrees.
 
-To obtain an orientation corresponding to a clockwise
-rotation, use its equivalent counterclockwise angle.
-For example, a clockwise rotation of 45 degrees
-can be obtained using:
+% --------------------------------------------------
+\subsection{Positioning}
+
+Version 1.01 introduces four positioning keys: \texttt{left},
+\texttt{right}, \texttt{up}, and \texttt{down}. Each specifies a
+signed distance in centimeters; the default is zero. Use numbers
+without the unit suffix (for example, \texttt{up=0.5}, not
+\texttt{up=0.5cm}). Negative values reverse the direction.
+
+The resulting displacement is
+\[
+  \Delta x=(\mathrm{right}-\mathrm{left})\,\mathrm{cm},\qquad
+  \Delta y=(\mathrm{up}-\mathrm{down})\,\mathrm{cm}.
+\]
+The displacement is applied after scaling and rotation, in the
+horizontal and vertical directions of the surrounding text, not
+in the rotated coordinate system of the drawing. In particular,
+\texttt{up=1} raises the miniature by one centimeter regardless
+of its scale or rotation (in an ordinary untransformed text area).
+
+\subsubsection{Vertical Displacement}
 
 \begin{verbatim}
-\klein[rotate=315]
+\klein[scale=3,up=0.5]
+\klein[scale=3]
+\klein[scale=3,down=0.5]
 \end{verbatim}
+\begin{center}
+  \klein[scale=3,up=0.5]\qquad
+  \klein[scale=3]\qquad
+  \klein[scale=3,down=0.5]
+\end{center}
+
+Vertical displacement can change the height or depth of the
+surrounding line. This is useful when aligning a rotated miniature
+with an upright one. Rotation alone does not automatically align
+their visual centers.
+
+\begin{verbatim}
+\klein[scale=3] \quad \klein[scale=3,rotate=180]
+\klein[scale=3] \quad \klein[scale=3,rotate=180,up=0.8]
+\end{verbatim}
+\begin{center}
+  \klein[scale=3]\quad\klein[scale=3,rotate=180]
+  \qquad\quad
+  \klein[scale=3]\quad\klein[scale=3,rotate=180,up=0.8]
+\end{center}
+The appropriate correction depends on the scale, rotation, font,
+and desired alignment. The value above is illustrative.
+
+\subsubsection{Horizontal Displacement}
+
+\begin{verbatim}
+\klein[scale=3,left=0.5]
+\klein[scale=3]
+\klein[scale=3,right=0.5]
+\end{verbatim}
+\begin{center}
+  \klein[scale=3,left=0.5]\qquad
+  \klein[scale=3]\qquad
+  \klein[scale=3,right=0.5]
+\end{center}
+Horizontal displacement preserves the original horizontal advance
+of the miniature. It moves the drawing without moving subsequent
+text. The following examples illustrate this property. Extra space is
+reserved after the miniature to avoid overlap:
+
+\begin{verbatim}
+A \klein\hspace{0.8cm}B
+A \klein[right=0.5]\hspace{0.8cm}B
+\end{verbatim}
+\begin{center}
+  A \klein\hspace{0.8cm}B\par\medskip
+  A \klein[right=0.5]\hspace{0.8cm}B
+\end{center}
+Large offsets can cause overlap with adjacent text or extend beyond
+margins. Add spacing explicitly when necessary.
+
+\subsubsection{Negative and Combined Displacements}
+
+For example, \texttt{up=-0.5} and \texttt{down=0.5} are equivalent.
+Likewise, \texttt{left=-0.5} and \texttt{right=0.5} are equivalent.
+Opposing keys cancel when their values are equal. All four keys
+may be used together:
+
+\begin{verbatim}
+\klein[scale=3,left=-0.2,right=0.1,up=0.5,down=0.2]
+\end{verbatim}
+\begin{center}
+  \klein[scale=3,left=-0.2,right=0.1,up=0.5,down=0.2]
+\end{center}
+The net displacement is 0.3 cm to the right and 0.3 cm upward.
+Distances remain subject to the numerical and dimensional limits
+of PGF and TeX.
 
 % --------------------------------------------------
 \section{Combining Options}
@@ -581,11 +565,12 @@ may be combined in a single command.
 For example:
 
 \begin{verbatim}
-\klein[color=blue, opacity=75, scale=4, rotate=30]
+\klein[color=blue, opacity=75, scale=4, rotate=30,
+       right=0.3, up=0.4]
 \end{verbatim}
 
 \begin{center}
-    \klein[color=blue,opacity=75,scale=4,rotate=30]
+    \klein[color=blue,opacity=75,scale=4,rotate=30,right=0.3,up=0.4]
 \end{center}
 
 The options may be specified in any order.
@@ -621,8 +606,7 @@ Therefore, the following two commands are equivalent:
 \end{center}
 
 \begin{verbatim}
-\klein[color=CustomGreen, opacity=80, scale=4,
-       rotate=315]
+\klein[color=CustomGreen, opacity=80, scale=4, rotate=315]
 \end{verbatim}
 
 \begin{center}
@@ -659,23 +643,9 @@ For example:
 \end{center}
 
 Each invocation starts with the default settings
-before applying the options supplied by the user.
-
-If the same option is specified more than once
-within a single invocation, the last assignment
-takes precedence.
-
-For example:
-
-\begin{verbatim}
-\klein[color=red, color=blue]
-\end{verbatim}
-
-\begin{center}
-    \klein[color=red,color=blue]
-\end{center}
-
-The resulting miniature is blue.
+before applying the options supplied by the user. This includes
+all four positioning keys. If a key is repeated, its last
+assignment takes precedence.
 
 % --------------------------------------------------
 \section{Using the Miniature in Documents}
@@ -709,22 +679,31 @@ The Klein bottle \klein[color=blue]
 is a classical object in topology.
 \end{quote}
 
-When the command is used without an optional
-argument, an explicit control space, written as
-\verb|\ |, may be used to preserve the following
-interword space.
+\subsection{Consecutive Miniatures}
 
-The command produces a graphical illustration,
-rather than a character from a mathematical font
-or a native mathematical symbol.
+Version 1.01 fixes unintended paragraph breaks in inline use.
+Consecutive miniatures can be placed on the same line without
+additional boxes, provided there is enough horizontal space.
+Use an explicit control space after the bare command if an
+interword space is desired.
 
-Its size is determined by the \texttt{scale}
-option and is not automatically adjusted to
-mathematical styles such as script style or
-scriptscript style.
+\begin{verbatim}
+Look, one Klein bottle \klein.
+Now look at two \klein\ \klein.
 
-Large scaling factors and rotations may affect
-the height and depth of the surrounding text line.
+\klein\klein\klein
+\klein \quad \klein \qquad \klein
+\end{verbatim}
+\begin{quote}
+Look, one Klein bottle \klein.
+Now look at two \klein\ \klein.
+\end{quote}
+\begin{center}
+  \klein\klein\klein\par\medskip
+  \klein \quad \klein \qquad \klein
+\end{center}
+The miniature is a graphic, not a mathematical font character;
+its size does not automatically follow math script styles.
 
 \subsection{Displayed Illustrations}
 
@@ -760,91 +739,45 @@ standard figure environment.
 \end{verbatim}
 
 \begin{center}
-    \klein[color=ManualBlue,scale=5]
-    \par\vspace{0.2cm}
-    {\small Figure example: A representation
-    of the Klein bottle.}
+    \klein[color=ManualBlue,scale=5]\par\vspace{0.2cm}
+    \small Figure example: A representation
+    of the Klein bottle.
 \end{center}
 
-In this example, \texttt{ManualBlue} is a custom
-color defined in the preamble of this documentation.
+% --------------------------------------------------
+\subsection{Tables and Beamer Presentations}
 
-\subsection{Use in Tables}
-
-The miniature can also be used inside table cells,
-as demonstrated throughout this documentation.
-
+The command can be used in table cells and Beamer frames.
 For example:
-
 \begin{verbatim}
-\begin{tabular}{lc}
-    Default miniature & \klein\\
-    Blue miniature    & \klein[color=blue]\\
-    Rotated miniature & \klein[rotate=90]
+\begin{tabular}{cc}
+  \klein[color=red] & \klein[rotate=180,up=0.25]
 \end{tabular}
 \end{verbatim}
-
 \begin{center}
-\renewcommand{\arraystretch}{1.5}
-\begin{tabular}{lc}
-    Default miniature & \klein\\
-    Blue miniature    & \klein[color=blue]\\
-    Rotated miniature & \klein[rotate=90]
+\begin{tabular}{cc}
+  \klein[color=red] & \klein[rotate=180,up=0.25]
 \end{tabular}
 \end{center}
-
-\subsection{Use with Beamer}
-
-The package can also be used in presentations
-created with the
-\href{https://ctan.org/pkg/beamer}
-{\texttt{beamer}} document class.
-
-For example:
 
 \begin{verbatim}
 \documentclass{beamer}
 \usepackage{kleinbottle}
-
 \begin{document}
-
 \begin{frame}{The Klein Bottle}
-
-    The Klein bottle is a non-orientable surface.
-
-    \begin{center}
-        \klein[color=blue, scale=5]
-    \end{center}
-
+  \klein[color=blue,scale=4]
 \end{frame}
-
 \end{document}
 \end{verbatim}
-
-The same customization options are available
-in Beamer presentations.
-
-\subsection{Use in PDF Bookmarks}
-
-The command generates a graphical object and
-therefore cannot be represented directly as
-plain text in PDF bookmarks.
-
-When using the miniature in a section title
-that generates a PDF bookmark, users of
-\texttt{hyperref} may provide an alternative
-text representation using \verb|\texorpdfstring|.
-
-For example:
-
-\begin{verbatim}
-\section{\texorpdfstring{\klein\ The Klein Bottle}
-                       {The Klein Bottle}}
-\end{verbatim}
+For PDF bookmarks, provide a textual alternative with
+\verb|\texorpdfstring| when using \verb|\klein| in a section title.
 
 % --------------------------------------------------
 \section{Error Handling}
 % --------------------------------------------------
+
+Use decimal numbers without units, percent signs, or degree symbols.
+Use a decimal point, not a decimal comma.
 
 The package checks the numerical values supplied
 to the \texttt{opacity}, \texttt{scale}, and
@@ -852,9 +785,6 @@ to the \texttt{opacity}, \texttt{scale}, and
 
 Values outside the accepted ranges generate
 package errors.
-
-The following examples illustrate invalid
-commands and the reasons why they are rejected.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.5}
@@ -878,104 +808,65 @@ replaced by its default value.
 
 Undefined colors and unrecognized option names
 are handled by the underlying \texttt{xcolor}
-and \texttt{pgfkeys} mechanisms.
-
-Non-numeric or empty numerical arguments may
-produce errors from PGFMath. The fallback
-mechanism described above applies specifically
-to numerical range errors.
-
-Users should correct invalid arguments rather
-than relying on compilation to continue after
-an error.
+and \texttt{pgfkeys} mechanisms. Non-numeric input may
+produce a PGF math error; the fallback described above
+only applies to numerical range errors. The positioning keys accept
+signed numerical distances and have no additional package-defined
+range restriction. Invalid positioning inputs may generate PGF math
+errors; they do not have a dedicated fallback. Always correct invalid
+arguments before distributing the document.
 
 % --------------------------------------------------
 \section{Minimal Working Example}
-% --------------------------------------------------
 
-The following is a complete example of a document
-using the \texttt{kleinbottle} package, together with
-its corresponding output.
+The following complete example uses all five customization
+categories. The right-hand panel reproduces its contents in a
+smaller typesetting area, rather than showing a full output page.
 
 \medskip
-
 \noindent
 \begin{minipage}[t]{0.58\textwidth}
-
-    \vspace{0pt}
-
-    \textbf{Source code}
-
-    \small
-
+\vspace{0pt}
+\textbf{Source code}\par
+\small
 \begin{verbatim}
 \documentclass{article}
-
 \usepackage{kleinbottle}
-
 \definecolor{MyColor}{HTML}{234A76}
 
 \begin{document}
 
-The Klein bottle \klein\ is a
-compact non-orientable surface.
+One Klein bottle \klein.
+Two Klein bottles \klein\ \klein.
 
 \begin{center}
-
-    \klein[color=MyColor, scale=5]
-
-    \klein[color=red, opacity=50,
-           scale=3, rotate=45]
-
+  \klein[color=MyColor,scale=3]
+  \quad
+  \klein[color=red,opacity=50,
+         scale=3,rotate=180,up=.8]
 \end{center}
 
 \end{document}
 \end{verbatim}
-
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.38\textwidth}
-
-    \vspace{0pt}
-
-    \textbf{Output}
-
-    \medskip
-
-    \noindent
-    \fbox{%
-        \begin{minipage}{
-            \dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
-
-            \definecolor{MyColor}{HTML}{234A76}
-
-            \small
-            \vspace{0.3cm}
-
-            The Klein bottle \klein\ is a
-            compact non-orientable surface.
-
-            \begin{center}
-
-                \klein[color=MyColor, scale=5]
-
-                \klein[color=red, opacity=50,
-                       scale=3, rotate=45]
-
-            \end{center}
-
-            \vspace{0.3cm}
-
-        \end{minipage}%
-    }
-
+\vspace{0pt}
+\textbf{Output}\par\medskip
+\noindent\fbox{%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+  \small
+  \definecolor{MyColor}{HTML}{234A76}
+  One Klein bottle \klein.
+  Two Klein bottles \klein\ \klein.
+  \begin{center}
+    \klein[color=MyColor,scale=3]\quad
+    \klein[color=red,opacity=50,scale=3,rotate=180,up=.8]
+  \end{center}
+  \end{minipage}%
+}
 \end{minipage}
-
-\medskip
-
-The output shown above reproduces the contents
-of the example document within a smaller
-typesetting area.
+\par\medskip
 
 % --------------------------------------------------
 \section{License and Maintenance}
@@ -983,89 +874,56 @@ typesetting area.
 
 Copyright \textcopyright{} 2026 Benjamim Lima Neto.
 
-This work may be distributed and/or modified under
-the conditions of the \LaTeX{} Project Public License
-(LPPL), either version 1.3c of this license or,
-at your option, any later version.
+This package may be distributed and/or modified
+under the conditions of the \LaTeX{} Project
+Public License (LPPL), either version 1.3c of
+this license or, at your option, any later version.
 
 The latest version of this license is available at:
 
 \begin{center}
-    \url{https://www.latex-project.org/lppl.txt}
+\url{https://www.latex-project.org/lppl.txt}
 \end{center}
 
-A copy of the license is included in the accompanying
-\texttt{LICENSE} file.
-
-This work has the LPPL maintenance status
+The package has the LPPL maintenance status
 \texttt{maintained}.
 
-The author and current maintainer of the package
-is Benjamim Lima Neto.
-
-Bug reports and suggestions may be submitted using
-the contact information provided in the accompanying
-\texttt{README.md} file.
-
-\subsection{Files Included in the Distribution}
-
-The package distribution contains the following files:
-
-\begin{center}
-\renewcommand{\arraystretch}{1.4}
-\begin{tabular}{ll}
-\toprule
-\textbf{File} & \textbf{Description}\\
-\midrule
-\texttt{kleinbottle.sty} & Package source code\\
-\texttt{kleinbottle.tex} & Documentation source code\\
-\texttt{kleinbottle.pdf} & Compiled documentation\\
-\texttt{README.md}       & Package information\\
-\texttt{LICENSE}         & LPPL license text\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-The package source, documentation source, README file,
-and derived documentation constitute the Work under
-the LPPL.
-
-The accompanying license text is distributed verbatim
-and retains its original copyright notice.
+The author and current maintainer is Benjamim Lima Neto.
+Bug reports and suggestions may be submitted using the contact
+information in the accompanying \texttt{README.md} file.
+The Work consists of \texttt{kleinbottle.sty},
+\texttt{kleinbottle.tex}, \texttt{README.md}, and the derived
+file \texttt{kleinbottle.pdf}. The accompanying \texttt{LICENSE}
+contains the official LPPL text.
 
 % --------------------------------------------------
 \section{Version History}
 % --------------------------------------------------
 
 \noindent
+\textbf{Version 1.01 -- November 30, 2026}
+\begin{itemize}
+  \item Fixed unintended paragraph breaks and consecutive inline placement.
+  \item Applied opacity to the complete drawing using a transparency group.
+  \item Added four signed positioning keys, in centimeters.
+  \item Preserved the original curves and existing customization interface.
+  \item Updated the user manual and examples.
+\end{itemize}
+
+\noindent
 \textbf{Version 1.0 -- November 26, 2026}
 
 \begin{itemize}
-
     \item Initial release.
-
     \item Introduction of the \verb|\klein| command.
-
-    \item Support for named colors, color mixing,
-          and custom color definitions.
-
-    \item Percentage-based opacity customization.
-
-    \item Proportional scaling of the illustration,
-          including line widths and dash patterns.
-
-    \item Counterclockwise rotation in degrees.
-
-    \item Independent customization of individual
-          miniatures.
-
+    \item Color customization.
+    \item Opacity customization.
+    \item Proportional scaling.
+    \item Rotation in degrees.
     \item Validation of numerical option ranges.
-
-    \item User documentation with illustrated examples.
-
 \end{itemize}
 
-\vfill
+\medskip
 
 \begin{center}
     \klein[color=ManualBlue,scale=2]
@@ -1074,5 +932,7 @@ and retains its original copyright notice.
     \qquad
     \klein[color=CustomPurple,scale=2]
 \end{center}
+\vfill
+\hfill Benjamim Lima Neto
 
 \end{document}
